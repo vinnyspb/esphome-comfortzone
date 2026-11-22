@@ -212,7 +212,7 @@ namespace esphome::comfortzone
   {
     // The capabilities of the climate device
     auto traits = climate::ClimateTraits();
-    traits.set_supports_current_temperature(true);
+    traits.add_feature_flags(climate::CLIMATE_SUPPORTS_CURRENT_TEMPERATURE);
     traits.set_supported_modes({climate::CLIMATE_MODE_HEAT, climate::CLIMATE_MODE_OFF});
     return traits;
   }
@@ -243,7 +243,7 @@ namespace esphome::comfortzone
   {
     // The capabilities of the climate device
     auto traits = climate::ClimateTraits();
-    traits.set_supports_current_temperature(true);
+    traits.add_feature_flags(climate::CLIMATE_SUPPORTS_CURRENT_TEMPERATURE);
     traits.set_supported_modes({climate::CLIMATE_MODE_HEAT, climate::CLIMATE_MODE_OFF});
     return traits;
   }
@@ -584,6 +584,16 @@ namespace esphome::comfortzone
     if (heatpump_->set_sensor_offset(sensor_num, temp_offset))
     {
       ESP_LOGI(TAG, "Set sensor %d offset to %f", sensor_num, temp_offset);
+
+      // we have a global state to track TE3 offset, let's update it here
+      if(sensor_num == 3) {
+        id(te3_offset_) = temp_offset;
+        if (sensors_te3_indoor_temp_offset_)
+        {
+          sensors_te3_indoor_temp_offset_->publish_state(temp_offset);
+        }
+      }
+
       return;
     }
     else
