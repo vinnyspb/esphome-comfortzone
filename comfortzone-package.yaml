@@ -184,3 +184,15 @@ api:
       then:
         - lambda: >-
             id(comfortzone_component)->disable_fireplace_mode();
+    - action: set_holiday_days
+      variables:
+        days: int
+      then:
+        - lambda: >-
+            id(comfortzone_component)->set_holiday_days(days);
+    - action: set_heating_curve
+      variables:
+        curve: float
+      then:
+        - lambda: >-
+            id(comfortzone_component)->set_heating_curve(curve);

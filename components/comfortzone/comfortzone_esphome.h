@@ -127,6 +127,8 @@ namespace esphome::comfortzone
     void override_indoor_temperature(float temp);
     void enable_fireplace_mode();
     void disable_fireplace_mode();
+    void set_holiday_days(int days);       // 0 = off (proto: 2.50)
+    void set_heating_curve(float curve);   // e.g. 6.0 (proto: 2.50)
 #endif
 
     void setup() override;
