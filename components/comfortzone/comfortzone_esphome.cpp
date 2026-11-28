@@ -381,6 +381,8 @@ namespace esphome::comfortzone
 
 #ifdef USE_BINARY_SENSOR
     status.filter_alarm.subscribe(on_bool_sensor_update, filter_alarm_);
+    if (fireplace_mode_)
+      status.fireplace_mode_enabled.subscribe(on_bool_sensor_update, fireplace_mode_);
     status.general_alarm.subscribe(on_bool_sensor_update, general_alarm_);
     status.hot_water_production.subscribe(on_bool_sensor_update, hot_water_production_);
     status.room_heating_in_progress.subscribe(on_bool_sensor_update, room_heating_in_progress_);

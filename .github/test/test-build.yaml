@@ -4,9 +4,11 @@ substitutions:
   re_de_pin: "37"
   comfortzone_protocol_version: "180"
   git_branch: "main"
+  comfortzone_component_source: "../../components"
 
 packages:
-  comfortzone_package: github://vinnyspb/esphome-comfortzone/comfortzone-package.yaml@${git_branch}
+  comfortzone_package: !include ../../comfortzone-package.yaml
+  fireplace_buttons: !include ../../comfortzone-fireplace-buttons.yaml
 
 esphome:
   name: comfortzone
@@ -27,3 +29,8 @@ wifi:
   ssid: "some_wifi"
   password: "some_password"
   power_save_mode: none
+
+binary_sensor:
+  - platform: comfortzone
+    fireplace_mode:
+      name: "Fireplace mode active"

@@ -90,6 +90,28 @@ $ esphome upload comfortzone.yaml
 $ esphome logs comfortzone.yaml
 ```
 
+## Fireplace controls in Home Assistant
+
+On protocols 1.80, 2.21 and 2.50, add the following entry under your existing
+`packages:` key to expose **Start fireplace mode** and **Stop fireplace mode**
+as buttons. They use the same commands as the existing API actions.
+
+```yaml
+  fireplace_buttons: github://vinnyspb/esphome-comfortzone/comfortzone-fireplace-buttons.yaml@${git_branch}
+```
+
+To follow a change made at the panel or the end of the temporary mode, add
+this optional binary sensor. Protocol 2.50 provides this readback. Other
+decoder versions need to publish `fireplace_mode_enabled` for it to receive
+a state. Pressing a button does not set the sensor.
+
+```yaml
+binary_sensor:
+  - platform: comfortzone
+    fireplace_mode:
+      name: "Fireplace mode active"
+```
+
 # Services exposed to Home Assistant
 
 ![image](services.png)
