@@ -1,0 +1,13 @@
+# Include alongside comfortzone-package.yaml for protocols with fireplace writes.
+button:
+  - platform: template
+    name: "Start fireplace mode"
+    icon: mdi:fireplace
+    on_press:
+      - lambda: id(comfortzone_component)->enable_fireplace_mode();
+
+  - platform: template
+    name: "Stop fireplace mode"
+    icon: mdi:fireplace-off
+    on_press:
+      - lambda: id(comfortzone_component)->disable_fireplace_mode();

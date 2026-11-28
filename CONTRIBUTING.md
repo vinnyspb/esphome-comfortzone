@@ -9,19 +9,15 @@ Check out the repository:
 $ git clone git@github.com:vinnyspb/esphome-comfortzone.git
 ```
 
-Modify your own YAML ESPHome config to point to your checked out repo:
+Point both the package and the component source at the checkout in your local
+ESPHome configuration. Paths are relative to your device YAML.
 
 ```yaml
+substitutions:
+  comfortzone_component_source: path/to/esphome-comfortzone/components
+
 packages:
-  comfortzone_package: !include path/to/esphome_comfortzone/comfortzone-package.yaml
-```
-
-If you plan to modify the comfortzone component itself, edit the
-`comfortzone-package.yaml` to point to your local folder:
-
-```yaml
-external_components:
-  - source: components
+  comfortzone_package: !include path/to/esphome-comfortzone/comfortzone-package.yaml
 ```
 
 Builds can be done the same way as for a production build:

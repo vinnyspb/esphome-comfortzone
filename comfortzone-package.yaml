@@ -1,3 +1,6 @@
+substitutions:
+  comfortzone_component_source: github://vinnyspb/esphome-comfortzone@${git_branch}
+
 esphome:
   platformio_options:
     build_flags:
@@ -5,8 +8,7 @@ esphome:
       - "-DHP_PROTOCOL=${comfortzone_protocol_version}"
 
 external_components:
-  - source: github://vinnyspb/esphome-comfortzone@${git_branch}
-  # - source: components
+  - source: ${comfortzone_component_source}
     components: [ comfortzone ]
 
 # Tracks the current offset of the indoor temperature sensor
