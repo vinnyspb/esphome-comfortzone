@@ -642,6 +642,35 @@ namespace esphome::comfortzone
   {
     set_fireplace_mode(false);
   }
+
+  void ComfortzoneComponent::set_holiday_days(int days)
+  {
+#if HP_PROTOCOL >= 250
+    if (days < 0 || days > 365)
+    {
+      ESP_LOGE(TAG, "Holiday days: %d out of range (0-365)", days);
+      return;
+    }
+    if (heatpump_->set_holiday_days(static_cast<uint16_t>(days)))
+      ESP_LOGI(TAG, "Holiday days: %d SUCCESS", days);
+    else
+      ESP_LOGE(TAG, "Holiday days: %d FAILED (%s)", days, heatpump_->last_message);
+#else
+    ESP_LOGE(TAG, "Holiday days requires protocol 2.50");
+#endif
+  }
+
+  void ComfortzoneComponent::set_heating_curve(float curve)
+  {
+#if HP_PROTOCOL >= 250
+    if (heatpump_->set_heating_curve(curve))
+      ESP_LOGI(TAG, "Heating curve: %.1f SUCCESS", curve);
+    else
+      ESP_LOGE(TAG, "Heating curve: %.1f FAILED (%s)", curve, heatpump_->last_message);
+#else
+    ESP_LOGE(TAG, "Heating curve requires protocol 2.50");
+#endif
+  }
 #endif
 
   void ComfortzoneComponent::set_fireplace_mode(bool enable)
